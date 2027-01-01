@@ -1,0 +1,3 @@
+secret-values.yaml
+*-secret.yaml
+!**/templates/secret.yaml

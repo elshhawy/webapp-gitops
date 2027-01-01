@@ -1,0 +1,2 @@
+{{ .Release.Name }} installed in {{ .Release.Namespace }}.
+Check: kubectl get pods -n {{ .Release.Namespace }}

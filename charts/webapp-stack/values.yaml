@@ -1,0 +1,38 @@
+app:
+  replicaCount: 2
+  readinessPath: /ready
+  pdb:
+    minAvailable: 1
+  image:
+    repository: webapp-api
+    tag: task3
+  config:
+    title: "hello in MLOPS MENA COMMUNITY"
+    env: dev
+mysql:
+  database: webapp
+  write:
+    replicaCount: 1
+    image:
+      repository: webapp-mysql
+      tag: task3
+  read:
+    replicaCount: 2
+    image:
+      repository: webapp-mysql
+      tag: task3
+  auth:
+    createSecret: true   # false: mysql-secret already exists in the cluster
+    rootPassword: ""   # required: set it in secret-values.yaml (not committed)
+    appUser: webapp
+    appPassword: webapp123        # course lab default
+    replicationPassword: repl123  # course lab default
+storage:
+  pv:
+    size: 2Gi
+    path: /data/webapp-mysql
+    nodeName: k8s-worker-1
+  pvc:
+    size: 2Gi
+ingress:
+  className: nginx
