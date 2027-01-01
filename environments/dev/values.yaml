@@ -1,7 +1,7 @@
 app:
   image:
-    tag: task3
-  readinessPath: /health      # task3 has no /ready
+    tag: task5
+  readinessPath: /ready
 mysql:
   auth:
     createSecret: false       # mysql-secret is created by hand, not from Git
